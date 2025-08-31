@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Insta Writing Image Maker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Lora:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Merriweather:wght@300;700&family=Montserrat:wght@400;700&family=Poppins:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f14; --panel:#111827; --muted:#94a3b8; --accent:#8b5cf6; --ring:#22d3ee;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:linear-gradient(120deg,#0b0f14,#0f172a 50%,#111827); color:#e5e7eb}
+    .wrap{max-width:1200px; margin:24px auto; padding:16px}
+    .app{display:grid; grid-template-columns:380px 1fr; gap:16px}
+    .card{background:rgba(17,24,39,.85); border:1px solid rgba(255,255,255,.06); border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.45); overflow:hidden}
+    .card h2{margin:0; padding:14px 16px; font-size:18px; border-bottom:1px solid rgba(255,255,255,.06); background:linear-gradient(90deg, rgba(139,92,246,.15), transparent)}
+    .card .body{padding:14px 16px}
+    label{display:block; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#a5b4fc; margin:10px 0 6px}
+    textarea{width:100%; min-height:160px; resize:vertical; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#0f172a; color:#e5e7eb; padding:12px; outline:none}
+    input[type="text"], select, input[type="number"], input[type="color"]{width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#0f172a; color:#e5e7eb; outline:none}
+    .row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
+    .btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    button{appearance:none; background:#1f2937; color:#e5e7eb; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:10px 14px; cursor:pointer; transition:.2s transform, .2s box-shadow}
+    button.primary{background:linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%); color:#0b0f14; font-weight:700; border:0}
+    button:hover{transform:translateY(-1px); box-shadow:0 8px 25px rgba(0,0,0,.35)}
+    .preview{display:grid; grid-template-rows:auto 1fr; height:100%}
+    .toolbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.06); background:linear-gradient(90deg, rgba(34,211,238,.12), transparent)}
+    .pill{padding:6px 10px; font-size:12px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:#a8b1ff}
+    canvas{width:100%; height:calc(100% - 0px); display:block; background:#111827}
+    .small{font-size:12px; color:var(--muted)}
+    .divider{height:1px; background:rgba(255,255,255,.06); margin:12px 0}
+    .file-input{display:flex; gap:10px; align-items:center}
+    .file-input input[type=file]{flex:1}
+    .flex{display:flex; gap:10px; align-items:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 style="margin:0 0 12px; font-weight:800; letter-spacing:-.02em">Insta Writing Image Maker</h1>
+    <p class="small" style="margin-top:0">Type your thoughts, style them, and export a crisp PNG for Instagram posts, stories, or reels.</p>
+    <div class="app">
+      <!-- Controls -->
+      <div class="card">
+        <h2>✍️ Your Text</h2>
+        <div class="body">
+          <label for="text">Content</label>
+          <textarea id="text" placeholder="Write your thought, quote, or poem..."></textarea>
+
+          <div class="row">
+            <div>
+              <label for="fontFamily">Font</label>
+              <select id="fontFamily">
+                <option value="Playfair Display">Playfair Display (serif)</option>
+                <option value="Lora">Lora (serif)</option>
+                <option value="Merriweather">Merriweather (serif)</option>
+                <option value="Montserrat">Montserrat (sans)</option>
+                <option value="Poppins" selected>Poppins (sans)</option>
+                <option value="Inter">Inter (sans)</option>
+                <option value="Great Vibes">Great Vibes (script)</option>
+              </select>
+            </div>
+            <div>
+              <label for="fontWeight">Weight</label>
+              <select id="fontWeight">
+                <option>300</option>
+                <option selected>400</option>
+                <option>600</option>
+                <option>700</option>
+                <option>800</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div>
+              <label for="fontSize">Font size</label>
+              <input type="number" id="fontSize" min="16" max="200" value="64" />
+            </div>
+            <div>
+              <label for="lineHeight">Line height</label>
+              <input type="number" id="lineHeight" step="0.05" min="0.8" max="2" value="1.2" />
+            </div>
+            <div>
+              <label for="align">Align</label>
+              <select id="align">
+                <option value="left">Left</option>
+                <option value="center" selected>Center</option>
+                <option value="right">Right</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div>
+              <label for="textColor">Text color</label>
+              <input type="color" id="textColor" value="#ffffff" />
+            </div>
+            <div>
+              <label for="shadow">Shadow</label>
+              <select id="shadow">
+                <option value="none">None</option>
+                <option value="soft" selected>Soft</option>
+                <option value="strong">Strong</option>
+                <option value="glow">Glow</option>
+              </select>
+            </div>
+            <div>
+              <label for="outline">Outline</label>
+              <select id="outline">
+                <option value="none" selected>None</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3 style="margin:0 0 6px">🎨 Background</h3>
+          <div class="row">
+            <div>
+              <label for="bgMode">Mode</label>
+              <select id="bgMode">
+                <option value="gradient" selected>Gradient</option>
+                <option value="solid">Solid</option>
+                <option value="image">Image</option>
+              </select>
+            </div>
+            <div>
+              <label for="aspect">Aspect</label>
+              <select id="aspect">
+                <option value="1080x1080" selected>Square 1080×1080</option>
+                <option value="1080x1350">Portrait 1080×1350 (4:5)</option>
+                <option value="1080x1920">Story/Reel 1080×1920</option>
+                <option value="2048x2048">Hi-res 2048×2048</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="bg1">Color A</label>
+              <input type="color" id="bg1" value="#8b5cf6" />
+            </div>
+            <div>
+              <label for="bg2">Color B</label>
+              <input type="color" id="bg2" value="#22d3ee" />
+            </div>
+          </div>
+          <div class="file-input" id="bgImageRow" style="display:none">
+            <input type="file" id="bgFile" accept="image/*" />
+            <select id="bgFit">
+              <option value="cover" selected>Cover</option>
+              <option value="contain">Contain</option>
+              <option value="stretch">Stretch</option>
+              <option value="repeat">Tile</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="padding">Padding</label>
+              <input type="number" id="padding" min="0" max="300" value="120" />
+            </div>
+            <div>
+              <label for="radius">Corner radius</label>
+              <input type="number" id="radius" min="0" max="200" value="36" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h3 style="margin:0 0 6px">🏷️ Signature (optional)</h3>
+          <div class="row">
+            <div>
+              <label for="sigText">Watermark</label>
+              <input type="text" id="sigText" placeholder="e.g., @yourhandle" />
+            </div>
+            <div>
+              <label for="sigSize">Size</label>
+              <input type="number" id="sigSize" min="8" max="72" value="20" />
+            </div>
+          </div>
+
+          <div class="btns">
+            <button id="preset">Random theme</button>
+            <button id="clear">Clear</button>
+            <button class="primary" id="generate">Generate Image</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="card preview">
+        <div class="toolbar">
+          <div class="pill" id="sizeBadge">1080×1080</div>
+          <div class="small">Tip: Zoom your browser to inspect fine details. Export is retina‑sharp.</div>
+        </div>
+        <div class="body" style="height:100%">
+          <canvas id="canvas" width="1080" height="1080" aria-label="Artwork preview"></canvas>
+          <div class="btns" style="justify-content:flex-end; margin-top:10px">
+            <button id="download">⬇️ Download PNG</button>
+            <button id="copy">📋 Copy to Clipboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const el = id => document.getElementById(id);
+    const text = el('text');
+    const fontFamily = el('fontFamily');
+    const fontWeight = el('fontWeight');
+    const fontSize = el('fontSize');
+    const lineHeight = el('lineHeight');
+    const align = el('align');
+    const textColor = el('textColor');
+    const shadow = el('shadow');
+    const outline = el('outline');
+    const bgMode = el('bgMode');
+    const bg1 = el('bg1');
+    const bg2 = el('bg2');
+    const aspect = el('aspect');
+    const padding = el('padding');
+    const radius = el('radius');
+    const sigText = el('sigText');
+    const sigSize = el('sigSize');
+    const bgFile = el('bgFile');
+    const bgFit = el('bgFit');
+    const bgImageRow = el('bgImageRow');
+    const sizeBadge = el('sizeBadge');
+
+    const canvas = el('canvas');
+    const ctx = canvas.getContext('2d');
+
+    let bgImage = null;
+
+    const presets = [
+      {bg1:'#0ea5e9', bg2:'#9333ea', text:'#ffffff'},
+      {bg1:'#f59e0b', bg2:'#ef4444', text:'#111827'},
+      {bg1:'#10b981', bg2:'#22d3ee', text:'#06241d'},
+      {bg1:'#111827', bg2:'#0b0f14', text:'#e5e7eb'},
+      {bg1:'#ffedd5', bg2:'#fecaca', text:'#1f2937'},
+      {bg1:'#c084fc', bg2:'#60a5fa', text:'#0b1220'},
+    ];
+
+    function setCanvasSizeFromAspect(){
+      const [w,h] = aspect.value.split('x').map(Number);
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0); // scale drawing to CSS pixels
+      sizeBadge.textContent = `${w}×${h}`;
+      render();
+    }
+
+    function applyShadow(kind){
+      if(kind==='soft'){ ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; }
+      else if(kind==='strong'){ ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 12; }
+      else if(kind==='glow'){ ctx.shadowColor = 'rgba(255,255,255,.55)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 0; }
+      else { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
+    }
+
+    function roundRect(x, y, w, h, r){
+      const rr = Math.min(r, w/2, h/2);
+      ctx.beginPath();
+      ctx.moveTo(x+rr, y);
+      ctx.arcTo(x+w, y, x+w, y+h, rr);
+      ctx.arcTo(x+w, y+h, x, y+h, rr);
+      ctx.arcTo(x, y+h, x, y, rr);
+      ctx.arcTo(x, y, x+w, y, rr);
+      ctx.closePath();
+    }
+
+    function drawBackground(){
+      const [w,h] = [parseInt(canvas.style.width), parseInt(canvas.style.height)];
+      ctx.save();
+      roundRect(0,0,w,h, parseInt(radius.value));
+      ctx.clip();
+      if(bgMode.value==='solid'){
+        ctx.fillStyle = bg1.value;
+        ctx.fillRect(0,0,w,h);
+      } else if(bgMode.value==='gradient'){
+        const grd = ctx.createLinearGradient(0,0,w,h);
+        grd.addColorStop(0, bg1.value);
+        grd.addColorStop(1, bg2.value);
+        ctx.fillStyle = grd;
+        ctx.fillRect(0,0,w,h);
+        // subtle grain overlay
+        ctx.globalAlpha = 0.06;
+        for(let i=0;i<2000;i++){
+          const x=Math.random()*w, y=Math.random()*h, s=Math.random()*1.5;
+          ctx.fillStyle = Math.random()>.5 ? '#000' : '#fff';
+          ctx.fillRect(x,y,s,s);
+        }
+        ctx.globalAlpha = 1;
+      } else if(bgMode.value==='image' && bgImage){
+        const fit = bgFit.value;
+        if(fit==='repeat'){
+          const pattern = ctx.createPattern(bgImage, 'repeat');
+          ctx.fillStyle = pattern;
+          ctx.fillRect(0,0,w,h);
+        } else if(fit==='stretch'){
+          ctx.drawImage(bgImage, 0,0,w,h);
+        } else {
+          const iw = bgImage.width, ih = bgImage.height;
+          const r = (fit==='cover') ? Math.max(w/iw, h/ih) : Math.min(w/iw, h/ih);
+          const nw = iw*r, nh = ih*r;
+          const nx = (w-nw)/2, ny = (h-nh)/2;
+          ctx.drawImage(bgImage, nx, ny, nw, nh);
+        }
+      } else {
+        ctx.fillStyle = '#111827';
+        ctx.fillRect(0,0,w,h);
+      }
+      ctx.restore();
+    }
+
+    function wrapTextLines(text, maxWidth){
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = '';
+      for(const word of words){
+        const test = line ? line + ' ' + word : word;
+        const width = ctx.measureText(test).width;
+        if(width > maxWidth && line){
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if(line) lines.push(line);
+      return lines;
+    }
+
+    function drawText(){
+      const [w,h] = [parseInt(canvas.style.width), parseInt(canvas.style.height)];
+      const pad = parseInt(padding.value);
+      const content = text.value.trim() || 'Your words go here…';
+
+      // Font
+      ctx.font = `${fontWeight.value} ${parseInt(fontSize.value)}px "${fontFamily.value}"`;
+      ctx.fillStyle = textColor.value;
+      ctx.textBaseline = 'top';
+      ctx.textAlign = align.value;
+
+      // Shadow
+      applyShadow(shadow.value);
+
+      // Outline
+      if(outline.value!=="none"){ ctx.lineWidth = 3; ctx.strokeStyle = outline.value==='light' ? 'rgba(255,255,255,.65)' : 'rgba(0,0,0,.65)'; }
+
+      const maxWidth = w - pad*2;
+      const lineH = parseFloat(lineHeight.value) * parseInt(fontSize.value);
+      let lines = [];
+      // Support manual line breaks
+      const paragraphs = content.split(/\n+/);
+      paragraphs.forEach((p,i)=>{
+        const wrapped = wrapTextLines(p, maxWidth);
+        lines.push(...wrapped);
+        if(i < paragraphs.length-1) lines.push(''); // blank line between paragraphs
+      });
+
+      // Compute start X based on alignment
+      const x = align.value==='left' ? pad : (align.value==='center' ? w/2 : w - pad);
+      // Compute vertical centering
+      const totalH = lines.length * lineH;
+      let y = (h - totalH)/2;
+
+      for(const ln of lines){
+        if(outline.value!=="none" && ln){ ctx.strokeText(ln, x, y); }
+        ctx.fillText(ln, x, y);
+        y += lineH;
+      }
+
+      // Signature
+      if(sigText.value.trim()){
+        ctx.shadowColor = 'transparent';
+        ctx.font = `600 ${parseInt(sigSize.value)}px Inter`;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(255,255,255,.8)';
+        ctx.strokeStyle = 'rgba(0,0,0,.5)';
+        ctx.lineWidth = 2;
+        const sx = w - pad*0.6, sy = h - pad*0.6;
+        ctx.strokeText(sigText.value, sx, sy);
+        ctx.fillText(sigText.value, sx, sy);
+      }
+    }
+
+    function render(){
+      const [w,h] = [parseInt(canvas.style.width), parseInt(canvas.style.height)];
+      ctx.clearRect(0,0,w,h);
+      drawBackground();
+      drawText();
+    }
+
+    // Event wiring
+    [text,fontFamily,fontWeight,fontSize,lineHeight,align,textColor,shadow,outline,bgMode,bg1,bg2,aspect,padding,radius,sigText,sigSize,bgFit].forEach(c=>{
+      c.addEventListener('input', ()=>{
+        if(c===bgMode){ bgImageRow.style.display = (bgMode.value==='image') ? 'flex' : 'none'; }
+        render();
+      });
+    });
+
+    bgFile.addEventListener('change', e=>{
+      const file = e.target.files[0];
+      if(!file) return;
+      const img = new Image();
+      img.onload = ()=>{ bgImage = img; render(); };
+      img.src = URL.createObjectURL(file);
+    });
+
+    el('preset').addEventListener('click', ()=>{
+      const p = presets[Math.floor(Math.random()*presets.length)];
+      bg1.value = p.bg1; bg2.value = p.bg2; textColor.value = p.text; bgMode.value = 'gradient';
+      bgImageRow.style.display = 'none';
+      render();
+    });
+
+    el('clear').addEventListener('click', ()=>{ text.value=''; render(); });
+
+    el('generate').addEventListener('click', ()=>{ render(); flash(); });
+
+    el('download').addEventListener('click', ()=>{
+      render();
+      const link = document.createElement('a');
+      const ts = new Date().toISOString().replace(/[:.]/g,'-');
+      const [w,h] = aspect.value.split('x');
+      link.download = `writing-${w}x${h}-${ts}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    el('copy').addEventListener('click', async ()=>{
+      render();
+      canvas.toBlob(async blob=>{
+        try{
+          await navigator.clipboard.write([
+            new ClipboardItem({'image/png': blob})
+          ]);
+          toast('Copied to clipboard');
+        }catch(err){
+          toast('Clipboard not supported, please download');
+        }
+      });
+    });
+
+    function flash(){
+      const bar = document.createElement('div');
+      bar.textContent = 'Image updated';
+      bar.style.position='fixed'; bar.style.right='16px'; bar.style.bottom='16px'; bar.style.padding='10px 14px';
+      bar.style.background='linear-gradient(135deg,#8b5cf6,#22d3ee)'; bar.style.color='#0b0f14'; bar.style.borderRadius='12px'; bar.style.fontWeight='700';
+      bar.style.boxShadow='0 10px 30px rgba(0,0,0,.35)';
+      document.body.appendChild(bar);
+      setTimeout(()=>bar.remove(), 1200);
+    }
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg; t.style.position='fixed'; t.style.left='50%'; t.style.transform='translateX(-50%)'; t.style.bottom='16px'; t.style.padding='8px 12px';
+      t.style.background='#111827'; t.style.border='1px solid rgba(255,255,255,.08)'; t.style.borderRadius='10px'; t.style.boxShadow='0 10px 25px rgba(0,0,0,.4)';
+      document.body.appendChild(t); setTimeout(()=>t.remove(), 1400);
+    }
+
+    // Init
+    setCanvasSizeFromAspect();
+    aspect.addEventListener('change', setCanvasSizeFromAspect);
+    bgImageRow.style.display = (bgMode.value==='image') ? 'flex' : 'none';
+    render();
+  </script>
+</body>
+</html>
